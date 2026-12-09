@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225819-9523-FoucartLiaoChebyshevCenterRegularization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is a Chebyshev center always obtained by regularization in the real setting? Let $H=\\mathbb R^n$ with its Euclidean norm, and let\n$$C=\\{f\\in H:\\|Pf\\|\\leq\\varepsilon,\\ \\|y-\\Lambda f\\|\\leq\\eta\\}.$$\nFor every Chebyshev center $c$ of $C$, is there a parameter $\\tau\\in(0,1)$ such that $c$ minimizes\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\nover all $f\\in H$? In other words, must every such center satisfy the regularization characterization (8)?",
+          "title": "Foucart–Liao Question 2 on Chebyshev-center regularization in finite-dimensional real Hilbert spaces",
+          "value": "The question asks when the locally optimal worst-case recovery from bounded inaccurate observations can be achieved by a weighted quadratic regularization program. Its answer determines whether the regularization characterization extends beyond the special hypotheses."
+        },
+        "zh": {
+          "statement": "在实数情形下，切比雪夫中心是否总能通过正则化得到？令 $H=\\mathbb R^n$ 配备欧几里得范数，并设\n$$C=\\{f\\in H:\\|Pf\\|\\leq\\varepsilon,\\ \\|y-\\Lambda f\\|\\leq\\eta\\}.$$\n对 $C$ 的任意切比雪夫中心 $c$，是否存在参数 $\\tau\\in(0,1)$，使得 $c$ 在所有 $f\\in H$ 中最小化\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\n？换言之，每个这样的中心是否都满足式 (8) 的正则化刻画？",
+          "title": "Foucart–Liao 第 2 问：有限维实希尔伯特空间中的切比雪夫中心正则化问题",
+          "value": "本题考察有界不准确观测下的局部最优最坏情形恢复何时能够由加权二次正则化实现，从而判断正则化刻画能否推广到原文的特殊条件之外。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Foucart",
+          "Chunyang Liao"
+        ],
+        "locator": "§5 “Some Open Questions”, Question 2, p. 13 (PDF p. 13); the regularization program is equation (8), p. 5. The feasible set with separate bounds is given in §4, p. 13; equation (25) on p. 13 prints the same bound for both sets.",
+        "path": "README.md",
+        "prior_credit": "Foucart and Liao ask Question 2 in the 14 October 2023 preprint. They report affirmative answers under the special hypotheses and in the complex setting. TrureTuring’s fixed Lean theorem result refutes the unrestricted real assertion with a nonempty bounded two-dimensional feasible set, equal positive bounds, and an orthogonal projector. The formalization also covers the equal-bound case printed in (25).",
+        "revision": "65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
+        "sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d"
+      },
+      "state": "preparing",
+      "target_digest": "d9fee7c06ae33274361cc48b8f3f2eb8d312032a870a44b47ef648b10516b515"
+    }
+  }
 }
