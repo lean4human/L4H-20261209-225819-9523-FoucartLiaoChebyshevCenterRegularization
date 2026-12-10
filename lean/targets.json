@@ -24,6 +24,30 @@
           "value": "本题考察有界不准确观测下的局部最优最坏情形恢复何时能够由加权二次正则化实现，从而判断正则化刻画能否推广到原文的特殊条件之外。"
         }
       },
+      "review": {
+        "boundary_cases": "Feasibility uses closed norm inequalities, so contact points belong to the feasible set. Both error bounds are strictly positive, and τ excludes 0 and 1. The center comparison allows all real M. A negative M cannot bound the distances to a point of nonempty C. The zero-dimensional conventions add no counterexample: n = 0 leaves a single candidate, and m = 0 with bounded C forces P to be injective and gives center 0 by symmetry and uniqueness.",
+        "correspondence": {
+          "conclusion": "For each instance and Chebyshev center c, there exists a strictly interior weight for which the value of the quadratic at c is at most its value at every vector in H. The target is this affirmative statement. The source’s complex and special-case positive results have narrower hypotheses or a different scalar field.",
+          "correspondence": "Orthonormal coordinates identify every finite-dimensional real Hilbert space isometrically with the EuclideanSpace used in the target. The two non-strict norm bounds, radius comparison, and quadratic inequality at c all retain their domains and directions. For positive ε and η put k = ε/η and replace (Λ,y) by (kΛ,ky), leaving P and ε fixed. The residual condition with bound ε is then identical to the original one with bound η, so the centers and admissibility conditions agree. For an original weight τ, use t = τ/(τ + k²(1 − τ)) in the rescaled problem. Writing D = τ + k²(1 − τ), its objective equals k²/D times the original objective at every f. The inverse weight is τ = k²t/(1 − t + k²t). The two parameters range over the same open interval bijectively.",
+          "definitions": "Section 2, pp. 3–4, defines the center by minimizing the supremum of the distances from the candidate center to feasible points. Section 4, p. 13, gives the two norm constraints and equation (8), p. 5, gives the quadratic objective over all H. Target.lean lines 5–19 implement these three definitions.",
+          "hypotheses": "The instance has finite real dimensions, real linear operators, real data and positive bounds. The set must be nonempty and bounded. Section 2 supplies the Hilbert-space and positive-bound context and §5 lifts the special projector and row-isometry hypotheses. For a nonempty feasible set in finite dimensions, boundedness is equivalent to ker(P) ∩ ker(Λ) = {0}.",
+          "reviewer": "site-review-TBp7qfj7ZyRSVFPHbnXeRW1p4fdJM_19d9qlGA7wxhA",
+          "scope": "This target covers §5 Question 2 for full recovery and finite-dimensional real Hilbert spaces. Question 1 on subspace membership, Question 3 on other quantities of interest, and Question 4 on relaxation-derived near-optimality have independent conclusions. The manuscript adopts the independent positive bounds of §4 and is equivalent to the unrestricted equal-bound question as printed in (25).",
+          "source_statement": "Foucart and Liao ask “Is the Chebyshev center always obtained via regularization?” in arXiv:2310.09677v1 §5 Question 2, p. 13. They refer to the full recovery problem Q = Id_H and discuss the real case beyond the projector and row-isometry setting."
+        },
+        "dependencies": "The target imports Mathlib modules PiL2 and MetricSpace.Bounded for real Euclidean spaces and boundedness. Its proposition stands on its own definitions. The independently cited proof uses the single pinned TrureTuring result whose claim unfolds to this target.",
+        "domains": "The signal variables f, c and c′ are in H = ℝⁿ. The data and the residual belong to ℝᵐ. The dimensions are natural numbers, the operators are real linear, and M, ε, η, and τ are real. The recovery operator is the identity on H.",
+        "evidence": {
+          "audit_sha256": "ba72e22ebae9f149745de17c0dd02e2a2562c34a905c7a1cbdb3423221b94894",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a5e825c2c41149677c6a58b128d04b50a7efcf0115def6a67925b41d8385b4e"
+        },
+        "nonvacuity": "A nonempty bounded feasible set has a Chebyshev center in finite-dimensional Hilbert space, as recalled in §2. The fixed Lean refutation supplies a witnessed nonempty bounded set and a certified center with real dimensions n = m = 2 and both bounds equal to 1.",
+        "preparer": "site-publication-65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
+        "reviewer": "site-review-TBp7qfj7ZyRSVFPHbnXeRW1p4fdJM_19d9qlGA7wxhA",
+        "source_sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d",
+        "target_digest": "d9fee7c06ae33274361cc48b8f3f2eb8d312032a870a44b47ef648b10516b515"
+      },
       "source": {
         "authors": [
           "Simon Foucart",
@@ -35,7 +59,7 @@
         "revision": "65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
         "sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9fee7c06ae33274361cc48b8f3f2eb8d312032a870a44b47ef648b10516b515"
     }
   }
