@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all $n,m\\in\\mathbb N$, take real linear maps $P:H\\to H$ and $\\Lambda:H\\to\\mathbb R^m$, data $y\\in\\mathbb R^m$, and positive error bounds $\\varepsilon,\\eta$.",
+      "id": "real-linear-data",
+      "lean_fragment": "  ∀ (n m : ℕ) (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ), 0 < ε → 0 < η →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is a Chebyshev center always obtained by regularization in the real setting? Let $H=\\mathbb R^n$ with its Euclidean norm, and let\n$$C=\\{f\\in H:\\|Pf\\|\\leq\\varepsilon,\\ \\|y-\\Lambda f\\|\\leq\\eta\\}.$$",
+      "id": "feasible-set",
+      "lean_fragment": "def FoucartLiaoQ2.feasible {n m : ℕ} (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=\n  {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ η}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $n,m\\in\\mathbb N$, take real linear maps $P:H\\to H$ and $\\Lambda:H\\to\\mathbb R^m$, data $y\\in\\mathbb R^m$, and positive error bounds $\\varepsilon,\\eta$. Assume $C$ is nonempty and bounded.",
+      "id": "admissibility",
+      "lean_fragment": "    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ), 0 < ε → 0 < η →\n    (FoucartLiaoQ2.feasible P Λ y ε η).Nonempty → Bornology.IsBounded (FoucartLiaoQ2.feasible P Λ y ε η) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Chebyshev center is a point $c\\in H$ minimizing $\\sup_{f\\in C}\\|f-c\\|$ over $H$. Equivalently, for all $c'\\in H$ and $M\\in\\mathbb R$, if $\\|f-c'\\|\\le M$ holds for every $f\\in C$, then $\\|f-c\\|\\le M$ holds for every $f\\in C$.",
+      "id": "center-comparison",
+      "lean_fragment": "def FoucartLiaoQ2.IsChebyshevCenter {E : Type*} [NormedAddCommGroup E] (C : Set E) (c : E) : Prop :=\n  ∀ c' : E, ∀ M : ℝ, (∀ f ∈ C, ‖f - c'‖ ≤ M) → ∀ f ∈ C, ‖f - c‖ ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every Chebyshev center $c$ of $C$, is there a parameter $\\tau\\in(0,1)$ such that $c$ minimizes\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\nover all $f\\in H$",
+      "id": "quadratic-objective",
+      "lean_fragment": "def FoucartLiaoQ2.IsRegularizer {n m : ℕ} (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (τ : ℝ) (c : EuclideanSpace ℝ (Fin n)) : Prop :=\n  ∀ f, (1 - τ) * ‖P c‖ ^ 2 + τ * ‖y - Λ c‖ ^ 2 ≤\n    (1 - τ) * ‖P f‖ ^ 2 + τ * ‖y - Λ f‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every Chebyshev center $c$ of $C$, is there a parameter $\\tau\\in(0,1)$ such that $c$ minimizes\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\nover all $f\\in H$? In other words, must every such center satisfy the regularization characterization (8)?",
+      "id": "center-to-weight",
+      "lean_fragment": "    ∀ c, FoucartLiaoQ2.IsChebyshevCenter (FoucartLiaoQ2.feasible P Λ y ε η) c →\n      ∃ τ ∈ Set.Ioo (0 : ℝ) 1, FoucartLiaoQ2.IsRegularizer P Λ y τ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed assertion is without the special hypotheses that $P$ is an orthogonal projector and $\\Lambda\\Lambda^*=I_m$. The separate bounds follow the feasible-set notation in §4 and include the equal-bound case of equation (25).",
+      "id": "scope-and-bounds",
+      "lean_fragment": "  ∀ (n m : ℕ) (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ), 0 < ε → 0 < η →\n    (FoucartLiaoQ2.feasible P Λ y ε η).Nonempty → Bornology.IsBounded (FoucartLiaoQ2.feasible P Λ y ε η) →\n    ∀ c, FoucartLiaoQ2.IsChebyshevCenter (FoucartLiaoQ2.feasible P Λ y ε η) c →\n      ∃ τ ∈ Set.Ioo (0 : ℝ) 1, FoucartLiaoQ2.IsRegularizer P Λ y τ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
+  "reading": {
+    "en": {
+      "contribution": "The target records the affirmative assertion for the full signal in finite-dimensional real spaces. Its subsequent fixed Lean refutation certifies a nonempty bounded two-dimensional feasible set whose center minimizes no strictly weighted quadratic objective of equation (8).",
+      "credit": "Simon Foucart and Chunyang Liao posed Question 2 in §5 of arXiv:2310.09677v1 (14 October 2023). They report their earlier affirmative result under special hypotheses and credit Beck and Eldar for the complex case. The subsequent formal disproof is credited to TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "For a fixed inaccurate observation, the smallest enclosing ball of the feasible signals gives the optimal local worst-case error. Question 2 asks whether a weighted quadratic fit always yields its center in the real case.",
+      "statement": "Is a Chebyshev center always obtained by regularization in the real setting? Let $H=\\mathbb R^n$ with its Euclidean norm, and let\n$$C=\\{f\\in H:\\|Pf\\|\\leq\\varepsilon,\\ \\|y-\\Lambda f\\|\\leq\\eta\\}.$$\nFor every Chebyshev center $c$ of $C$, is there a parameter $\\tau\\in(0,1)$ such that $c$ minimizes\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\nover all $f\\in H$? In other words, must every such center satisfy the regularization characterization (8)?",
+      "title": "Foucart–Liao Question 2 on Chebyshev-center regularization in finite-dimensional real Hilbert spaces"
+    },
+    "zh": {
+      "contribution": "冻结目标登记有限维实空间中恢复完整信号的肯定命题。后续固定 Lean 否证给出一个二维非空有界可行集，其中心对式 (8) 的所有严格内部权重都达不到目标函数的最小值。",
+      "credit": "Simon Foucart 与 Chunyang Liao 在 2023 年 10 月 14 日的 arXiv:2310.09677v1 第 5 节提出第 2 问。他们援引自己在特殊条件下的肯定结果，并将复数情形的肯定结果归于 Beck 与 Eldar。后续形式化否证归于固定提交 b253d330cf4d798996da941c53ba792e34f46e40 的 TrureTuring。",
+      "motivation": "对一组固定的含误差观测，包住所有可行信号的最小球给出局部最优的最坏情形误差。第 2 问考察在实数情形下，能否总用加权二次拟合求得该球的中心。",
+      "statement": "在实数情形下，切比雪夫中心是否总能通过正则化得到？令 $H=\\mathbb R^n$ 配备欧几里得范数，并设\n$$C=\\{f\\in H:\\|Pf\\|\\leq\\varepsilon,\\ \\|y-\\Lambda f\\|\\leq\\eta\\}.$$\n对 $C$ 的任意切比雪夫中心 $c$，是否存在参数 $\\tau\\in(0,1)$，使得 $c$ 在所有 $f\\in H$ 中最小化\n$$ (1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2 $$\n？换言之，每个这样的中心是否都满足式 (8) 的正则化刻画？",
+      "title": "Foucart–Liao 第 2 问：有限维实希尔伯特空间中的切比雪夫中心正则化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225819-9523-FoucartLiaoChebyshevCenterRegularization",
+  "review_scope": {
+    "boundary_cases": "Feasibility uses closed norm inequalities, so contact points belong to the feasible set. Both error bounds are strictly positive, and τ excludes 0 and 1. The center comparison allows all real M. A negative M cannot bound the distances to a point of nonempty C. The zero-dimensional conventions add no counterexample: n = 0 leaves a single candidate, and m = 0 with bounded C forces P to be injective and gives center 0 by symmetry and uniqueness.",
+    "correspondence": {
+      "conclusion": "For each instance and Chebyshev center c, there exists a strictly interior weight for which the value of the quadratic at c is at most its value at every vector in H. The target is this affirmative statement. The source’s complex and special-case positive results have narrower hypotheses or a different scalar field.",
+      "correspondence": "Orthonormal coordinates identify every finite-dimensional real Hilbert space isometrically with the EuclideanSpace used in the target. The two non-strict norm bounds, radius comparison, and quadratic inequality at c all retain their domains and directions. For positive ε and η put k = ε/η and replace (Λ,y) by (kΛ,ky), leaving P and ε fixed. The residual condition with bound ε is then identical to the original one with bound η, so the centers and admissibility conditions agree. For an original weight τ, use t = τ/(τ + k²(1 − τ)) in the rescaled problem. Writing D = τ + k²(1 − τ), its objective equals k²/D times the original objective at every f. The inverse weight is τ = k²t/(1 − t + k²t). The two parameters range over the same open interval bijectively.",
+      "definitions": "Section 2, pp. 3–4, defines the center by minimizing the supremum of the distances from the candidate center to feasible points. Section 4, p. 13, gives the two norm constraints and equation (8), p. 5, gives the quadratic objective over all H. Target.lean lines 5–19 implement these three definitions.",
+      "hypotheses": "The instance has finite real dimensions, real linear operators, real data and positive bounds. The set must be nonempty and bounded. Section 2 supplies the Hilbert-space and positive-bound context and §5 lifts the special projector and row-isometry hypotheses. For a nonempty feasible set in finite dimensions, boundedness is equivalent to ker(P) ∩ ker(Λ) = {0}.",
+      "reviewer": "site-review-TBp7qfj7ZyRSVFPHbnXeRW1p4fdJM_19d9qlGA7wxhA",
+      "scope": "This target covers §5 Question 2 for full recovery and finite-dimensional real Hilbert spaces. Question 1 on subspace membership, Question 3 on other quantities of interest, and Question 4 on relaxation-derived near-optimality have independent conclusions. The manuscript adopts the independent positive bounds of §4 and is equivalent to the unrestricted equal-bound question as printed in (25).",
+      "source_statement": "Foucart and Liao ask “Is the Chebyshev center always obtained via regularization?” in arXiv:2310.09677v1 §5 Question 2, p. 13. They refer to the full recovery problem Q = Id_H and discuss the real case beyond the projector and row-isometry setting."
+    },
+    "dependencies": "The target imports Mathlib modules PiL2 and MetricSpace.Bounded for real Euclidean spaces and boundedness. Its proposition stands on its own definitions. The independently cited proof uses the single pinned TrureTuring result whose claim unfolds to this target.",
+    "domains": "The signal variables f, c and c′ are in H = ℝⁿ. The data and the residual belong to ℝᵐ. The dimensions are natural numbers, the operators are real linear, and M, ε, η, and τ are real. The recovery operator is the identity on H.",
+    "nonvacuity": "A nonempty bounded feasible set has a Chebyshev center in finite-dimensional Hilbert space, as recalled in §2. The fixed Lean refutation supplies a witnessed nonempty bounded set and a certified center with real dimensions n = m = 2 and both bounds equal to 1.",
+    "preparer": "site-publication-65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
+    "reviewer": "site-review-TBp7qfj7ZyRSVFPHbnXeRW1p4fdJM_19d9qlGA7wxhA",
+    "source_sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d",
+    "target_digest": "d9fee7c06ae33274361cc48b8f3f2eb8d312032a870a44b47ef648b10516b515"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Foucart",
+      "Chunyang Liao"
+    ],
+    "locator": "§5 “Some Open Questions”, Question 2, p. 13 (PDF p. 13); the regularization program is equation (8), p. 5. The feasible set with separate bounds is given in §4, p. 13; equation (25) on p. 13 prints the same bound for both sets.",
+    "path": "README.md",
+    "prior_credit": "Foucart and Liao ask Question 2 in the 14 October 2023 preprint. They report affirmative answers under the special hypotheses and in the complex setting. TrureTuring’s fixed Lean theorem result refutes the unrestricted real assertion with a nonempty bounded two-dimensional feasible set, equal positive bounds, and an orthogonal projector. The formalization also covers the equal-bound case printed in (25).",
+    "revision": "65ab9eba18055cf7626fb8c55a7c2fdeaeccc0ce",
+    "sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d"
+  },
+  "source_digest": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d",
+  "sources": {
+    "README.md": {
+      "sha256": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Topology.MetricSpace.Bounded\n\n/-- The feasible set `{f : ‖P f‖ ≤ ε, ‖y − Λ f‖ ≤ η}`. -/\ndef FoucartLiaoQ2.feasible {n m : ℕ} (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=\n  {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ η}\n\n/-- `c` is a Chebyshev center of `C`: its worst-case distance is no larger than any other point's. -/\ndef FoucartLiaoQ2.IsChebyshevCenter {E : Type*} [NormedAddCommGroup E] (C : Set E) (c : E) : Prop :=\n  ∀ c' : E, ∀ M : ℝ, (∀ f ∈ C, ‖f - c'‖ ≤ M) → ∀ f ∈ C, ‖f - c‖ ≤ M\n\n/-- `c` minimizes `(1 − τ)‖P f‖² + τ‖y − Λ f‖²`. -/\ndef FoucartLiaoQ2.IsRegularizer {n m : ℕ} (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (τ : ℝ) (c : EuclideanSpace ℝ (Fin n)) : Prop :=\n  ∀ f, (1 - τ) * ‖P c‖ ^ 2 + τ * ‖y - Λ c‖ ^ 2 ≤\n    (1 - τ) * ‖P f‖ ^ 2 + τ * ‖y - Λ f‖ ^ 2\n\n/-- The affirmative assertion in Foucart–Liao, Section 5, Question 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (Λ : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε η : ℝ), 0 < ε → 0 < η →\n    (FoucartLiaoQ2.feasible P Λ y ε η).Nonempty → Bornology.IsBounded (FoucartLiaoQ2.feasible P Λ y ε η) →\n    ∀ c, FoucartLiaoQ2.IsChebyshevCenter (FoucartLiaoQ2.feasible P Λ y ε η) c →\n      ∃ τ ∈ Set.Ioo (0 : ℝ) 1, FoucartLiaoQ2.IsRegularizer P Λ y τ c\n",
+    "state": "preparing",
+    "target_digest": "d9fee7c06ae33274361cc48b8f3f2eb8d312032a870a44b47ef648b10516b515"
+  },
+  "target_id": "proposition"
+}
