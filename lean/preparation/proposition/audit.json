@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the signal space has just one vector. For m = 0 and bounded nonempty C, P is injective, C is symmetric, and its unique center 0 minimizes the objective.",
+      "clause": "real-linear-data",
+      "conclusion": "Each choice of types and data satisfying the later premises must support the asserted regularization property for its center.",
+      "definitions": "EuclideanSpace ℝ (Fin n) and EuclideanSpace ℝ (Fin m) realize the two real Euclidean spaces and their Euclidean norms.",
+      "dependencies": "Isometric coordinates preserve the maps, data and objectives. The Lean types use Mathlib EuclideanSpace and real linear maps.",
+      "hypotheses": "The source’s finite-dimensional Hilbert setting uses real scalars for the unresolved case. Orthonormal coordinates preserve every norm involved.",
+      "nonvacuity": "The registered result instantiates both dimensions at 2, with a linear projector, a linear measurement map and an explicit datum.",
+      "quantifiers": "The outer universal binders range over both dimensions, each real linear map, the data vector and both real bounds.",
+      "scope_and_credit": "Section 2, pp. 3–4, gives the observation map and Hilbert-space framework. Section 5 Question 2 singles out the unresolved real case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both relations are non-strict and include all points with one or both norms equal to its bound.",
+      "clause": "feasible-set",
+      "conclusion": "The resulting set is precisely the set C whose center is used in the regularization assertion and radius comparison.",
+      "definitions": "The first bound tests the model error ‖P f‖. The second tests the observation residual ‖y − Λ f‖ in the Euclidean data space.",
+      "dependencies": "The constraints use ordinary Euclidean norms and the two real linear maps. The source recovers the full signal with Q = Id_H.",
+      "hypotheses": "The two thresholds are positive by the outer premises. The set consists of every vector meeting both simultaneous constraints.",
+      "nonvacuity": "The fixed result establishes feasible contacts and boundedness for the set given by these very definitions at ε = η = 1.",
+      "quantifiers": "For fixed instance data the set ranges over all f in H, and each such f must satisfy both displayed norm tests to belong.",
+      "scope_and_credit": "The split bounds match §4, p. 13, lines 647–649. The shared-bound notation in §5 equation (25) is covered by the normalization in the scope clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero bounds lie outside this positive-bound formulation. A singleton feasible set is admissible and has radius zero.",
+      "clause": "admissibility",
+      "conclusion": "The implication hands each admissible instance to the center quantifier. It preserves the question about the center of that instance.",
+      "definitions": "Lean positivity uses 0 < ε and 0 < η. Set.Nonempty supplies a feasible point, and Bornology.IsBounded bounds the feasible set.",
+      "dependencies": "In finite dimensions boundedness of a nonempty set of these two norm constraints is equivalent to injectivity of the joint map f ↦ (P f, Λ f). A joint kernel vector gives an unbounded line through each feasible f, and joint injectivity bounds f by the two linear images.",
+      "hypotheses": "The positive thresholds follow the model in §2. Nonemptiness and boundedness specify instances in which the question has a finite geometric center.",
+      "nonvacuity": "The fixed result supplies positivity of both unit bounds, a contact point witnessing nonemptiness, and a proof of boundedness.",
+      "quantifiers": "The positivity, nonemptiness and boundedness premises are tested for every choice of dimensions, maps, data and error bounds.",
+      "scope_and_credit": "The paper recalls center existence for bounded sets in §2, p. 4. Its earlier special-case Theorem 1 also uses the trivial joint kernel condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative M cannot be an enclosing radius for nonempty C. The same implication includes equality of radii and the case of radius zero.",
+      "clause": "center-comparison",
+      "conclusion": "If all distances to c′ are at most M then all distances to c are at most M. Taking the supremum for c′ proves radius minimality, and radius minimality implies every such comparison.",
+      "definitions": "The definition compares enclosing radii. For nonempty bounded C, the least bound for c′ is its finite supremum of the distances to C.",
+      "dependencies": "The comparison uses the inherited normed additive group and the fact that the supremum of a bounded nonempty real distance set is its least upper bound.",
+      "hypotheses": "The outer claim gives nonempty bounded C, so the supremum is a real upper bound for every choice of candidate or comparison center.",
+      "nonvacuity": "Section 2 recalls existence and uniqueness for bounded nonempty sets in the Hilbert setting. The fixed disproof supplies center_certificate for its instance.",
+      "quantifiers": "For every comparison center c′ and every real M, the premise and conclusion each quantify over all feasible f.",
+      "scope_and_credit": "Section 2, pp. 3–4, identifies local optimal recovery with the center of the smallest enclosing ball. Here Q = Id_H gives the ball around C itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of objective values is allowed. The two weights are positive for every τ admitted by the proposition.",
+      "clause": "quadratic-objective",
+      "conclusion": "The objective value at c is always at most the comparator value. This is the membership of c in the global argmin of (8).",
+      "definitions": "Equation (8) assigns weight 1 − τ to the squared model norm and weight τ to the squared data residual norm. Lean evaluates the same quadratic at c and at f.",
+      "dependencies": "The comparison uses only the linear maps, real scalars and norm squares. It is equation (8) with its minimization domain H.",
+      "hypotheses": "The two terms use Euclidean norms in their respective spaces. The objective is minimized over all of H with τ restricted by the enclosing proposition.",
+      "nonvacuity": "For a nonempty bounded feasible set the joint map is injective, so positive weights give a strictly convex coercive quadratic. For the fixed disproof, a comparator beats the center at every admissible τ.",
+      "quantifiers": "At a fixed τ and proposed center c, the comparison ranges over every f in the real signal space H.",
+      "scope_and_credit": "Foucart and Liao use equation (8) in §2 and invoke it in Question 2. The implicit equation (9) selects a weight in the earlier special-case result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes endpoint weights. Since the Euclidean center is unique for the admissible sets, the use of every center agrees with the paper’s definite article.",
+      "clause": "center-to-weight",
+      "conclusion": "The direction is from Chebyshev centerhood to existence of a regularization weight, exactly the affirmative reading of Question 2.",
+      "definitions": "Set.Ioo (0 : ℝ) 1 encodes strictly interior weights, and IsRegularizer encodes the global minimization of the positive weighted quadratic.",
+      "dependencies": "The clause uses the two preceding predicates on the same Euclidean signal space, as well as the real strict interval.",
+      "hypotheses": "The antecedent is that c is a Chebyshev center of the same feasible set fixed by P, Λ, y and the two bounds.",
+      "nonvacuity": "The fixed theorem provides a certified center for a valid instance and shows that no τ in the interval satisfies the regularizer predicate at that point.",
+      "quantifiers": "For each admissible instance and each of its Chebyshev centers, there exists a weight τ. The weight may depend on the instance and the center.",
+      "scope_and_credit": "The conjectural direction is posed in §5 Question 2, p. 13. TrureTuring’s later fixed declaration proves the negation of the equivalent Lean claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal bounds correspond to k = 1 with unchanged parameters and objective. Strict positivity guarantees k > 0 and keeps both weight conversions inside the open interval.",
+      "clause": "scope-and-bounds",
+      "conclusion": "For positive ε and η put k = ε/η and replace (Λ,y) by (kΛ,ky), leaving P and ε fixed. The residual condition with bound ε is then identical to the original one with bound η, so the centers and admissibility conditions agree. For an original weight τ, use t = τ/(τ + k²(1 − τ)) in the rescaled problem. Writing D = τ + k²(1 − τ), its objective equals k²/D times the original objective at every f. The inverse weight is τ = k²t/(1 − t + k²t). The two parameters range over the same open interval bijectively. Thus the unrestricted common-bound and separate-bound universal assertions have equivalent conclusions.",
+      "definitions": "The special conditions in the source are orthogonal-projector P and ΛΛ* = Id_m. The latter is the row-isometry condition on the observation map.",
+      "dependencies": "The normalization uses homogeneity of the Euclidean norm and the availability of arbitrary real linear observation maps after rescaling. It preserves feasible sets, centerhood and global argmins.",
+      "hypotheses": "The manuscript and Lean drop both special operator constraints for this real question. They retain nonemptiness, boundedness and the model’s two positive bounds.",
+      "nonvacuity": "The fixed counterexample already has ε = η = 1. It retains an orthogonal projector and has an invertible observation map that fails the row-isometry condition.",
+      "quantifiers": "Both P and Λ are universally quantified over real linear maps of their given types. The positive error parameters are independently quantified.",
+      "scope_and_credit": "Question 2 is open in the cited preprint outside the cited special and complex results. The split-bound convention comes from §4 and the disproof and formal certification belong to the later TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a5e825c2c41149677c6a58b128d04b50a7efcf0115def6a67925b41d8385b4e",
+  "repository": "lean4human/L4H-20261209-225819-9523-FoucartLiaoChebyshevCenterRegularization",
+  "reviewer_operation": "site-review-TBp7qfj7ZyRSVFPHbnXeRW1p4fdJM_19d9qlGA7wxhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and its assumptions are covered by the seven source clauses. The independent check traced the local worst-case center to §2, pp. 3–4, the objective and strictly interior weight to §2 equation (8), p. 5, the two residual bounds to §4, p. 13, and the full-recovery real problem with the special conditions removed to §5 Question 2, p. 13. Scaling the data and observation map and converting the weight as in the scope clause gives equivalence with the shared positive bound printed in (25). The other three numbered questions ask independent claims. The chosen positive direction is the exact proposition corresponding to the question, and the later disproof is an independent attribution.",
+  "source_digest": "e082df5d8b7cbdb752cf7844a43aea12257efa2676aa31edcb1816a3705ca88d",
+  "target_id": "proposition"
+}
